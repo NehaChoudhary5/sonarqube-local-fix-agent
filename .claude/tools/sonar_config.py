@@ -1,0 +1,28 @@
+import os
+
+
+SONAR_BASE_URL = "https://www.sonarqube.com"  #Add your sonarqube url
+
+SONAR_PAT = os.environ.get("SONAR_TOKEN", "")
+SONAR_CA_BUNDLE = os.environ.get("SONAR_CA_BUNDLE", "")
+SONAR_INSECURE = os.environ.get("SONAR_INSECURE", "") == "1"
+
+SONAR_PAT = "tokenHere"
+ORGANIZATION = "orgHere"
+PROJECT_KEY_PREFIX = "prefixhere"
+
+PROJECTS = [
+    "example-api"
+]
+
+SEVERITY_ALIASES = {
+    "BLOCKER": "BLOCKER", "CRITICAL": "HIGH", "HIGH": "HIGH",
+    "MAJOR": "MEDIUM", "MEDIUM": "MEDIUM", "MINOR": "LOW",
+    "LOW": "LOW", "INFO": "INFO",
+}
+
+IMPACT_SEVERITIES = ["BLOCKER", "HIGH", "MEDIUM", "LOW", "INFO"]
+SOFTWARE_QUALITIES = ["SECURITY", "RELIABILITY", "MAINTAINABILITY"]
+TYPE_TO_QUALITY = {"VULNERABILITY": "SECURITY", "BUG": "RELIABILITY", "CODE_SMELL" : "MAINTAINABILITY"}
+ISSUE_TYPES = ["BUG", "VULNERABILITY", "CODE_SMELL"]
+ISSUE_STATUSES = ["OPEN", "CONFIRMED"]
